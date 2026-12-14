@@ -1,5 +1,6 @@
 // Session state shared by the controls, quiz and fretboard.
 // selected[0] holds string indices and selected[1] holds chord quality indices.
+let lowG = false;
 let chord = false,
   auto = false,
   flat = false,
@@ -16,7 +17,7 @@ let selected = [
     [0, 1, 2],
   ],
   natural = false;
-let limited = false,
+let limited = true,
   enabled = range(5),
   family = "";
 let building = false,

@@ -66,6 +66,10 @@ function show(settings) {
       : "Note filters";
   $("options").innerHTML = settings
     ? "<p>Standard tuning · G C E A</p>" +
+      '<label for="gTuning">G string <select id="gTuning">' +
+      '<option value="high"' + (!lowG ? " selected" : "") + ">High G (G4)</option>" +
+      '<option value="low"' + (lowG ? " selected" : "") + ">Low G (G3)</option>" +
+      "</select></label>" +
       box("Use flats instead of sharps", flat) +
       box("Automatic playback", auto) +
       '<button id="reset">Reset score</button>'
@@ -111,6 +115,8 @@ function show(settings) {
     let a = [...$("options").querySelectorAll("input")].map((e) => e.checked);
     if (settings) {
       [flat, auto] = a;
+      lowG = $("gTuning").value === "low";
+      tuning[3] = lowG ? 55 : 67;
       soundIcon();
     } else {
       let ids = range(chord ? 7 : 4).filter((i) => a[i]);

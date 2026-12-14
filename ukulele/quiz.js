@@ -94,7 +94,7 @@ function quiz(first = false) {
         '<div class="string" style="top:' +
         (12.5 + i * 25) +
         "%;height:" +
-        [2, 3, 4, 3][i] +
+        [2, 3, 4, lowG ? 5 : 2][i] +
         'px"><b>' +
         "AECG"[i] +
         "</b></div>"),
