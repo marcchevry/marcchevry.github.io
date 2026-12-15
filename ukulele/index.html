@@ -3,91 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>UkeLab · Fretboard trainer</title>
+    <title>UkeLab</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <header>
-      <div>
-        <svg style="width: 39px; height: 45px" viewBox="0 0 40 44">
-          <g transform="rotate(35 20 22)" fill="#21805d">
+  <body class="home">
+    <main>
+      <h1>
+        <svg aria-hidden="true" viewBox="0 0 40 44">
+          <g transform="rotate(35 20 22)" fill="#54996b">
             <path d="M18 17V3h4v14q10 1 6 9c10 17-26 17-16 0q-4-8 6-9Z" />
             <path d="M15 5h10M15 10h10" />
-            <circle cx="20" cy="24" r="4" fill="#ed9c36" />
-            <path d="M17 32h6" stroke="#fffbee" />
+            <circle cx="20" cy="24" r="4" fill="#e89f53" />
+            <path d="M17 32h6" stroke="#fffdf6" />
           </g>
         </svg>
-        <strong>UkeLab</strong>
-      </div>
-      <div>
-        <button id="sound" aria-label="Toggle automatic playback"></button>
-        <button id="settings" aria-label="Settings"></button>
-      </div>
-    </header>
-    <main>
-      <nav>
-        <div id="tabs">
-          <button id="notes">Notes</button>
-          <button id="chords">Chords</button>
-        </div>
-        <div class="stats">
-          <svg>
-            <circle cx="10" cy="10" r="9" />
-            <path d="m6 10 3 3 5-6" />
-          </svg>
-          <b id="score">0/0</b>
-          <span>Correct</span>
-          <i></i>
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2c1 6-9 9-7 15a8 8 0 0 0 15-3l-3-7-1 5Q17 6 12 2Z" />
-          </svg>
-          <b id="run">0</b>
-          <span>Streak</span>
-        </div>
+        UkeLab
+      </h1>
+      <nav aria-label="UkeLab">
+        <a href="learn/index.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          Learning materials
+        </a>
+        <a href="game/index.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>
+          Play the game
+        </a>
       </nav>
-      <article>
-        <div id="mode">
-          <button id="identify" aria-pressed="true">Identify</button>
-          <button id="build" aria-pressed="false">Build</button>
-        </div>
-        <h1>
-          <span id="promptText"></span>
-          <button id="play" aria-label="Play sound"></button>
-        </h1>
-        <div id="neck"></div>
-        <div id="answers"></div>
-        <section id="shapeQuiz" hidden>
-          <h3>Which shape?</h3>
-          <div id="shapeChoices"></div>
-        </section>
-        <section id="controls" hidden>
-          <p id="guide"></p>
-          <div>
-            <button id="clear">Clear</button>
-            <button id="listen">Listen</button>
-            <button id="check">Check answer</button>
-          </div>
-        </section>
-        <footer>
-          <button id="filters">Filters</button>
-          <div id="status" role="status"></div>
-          <button id="skip"></button>
-        </footer>
-      </article>
     </main>
-    <dialog id="modal">
-      <div class="row">
-        <h2 id="heading"></h2>
-        <button onclick="modal.close()" aria-label="Close">×</button>
-      </div>
-      <div id="options"></div>
-      <button id="apply">Apply</button>
-    </dialog>
-    <script src="music.js"></script>
-    <script src="state.js"></script>
-    <script src="audio.js"></script>
-    <script src="build.js"></script>
-    <script src="quiz.js"></script>
-    <script src="controls.js"></script>
   </body>
 </html>

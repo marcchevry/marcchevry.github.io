@@ -52,6 +52,7 @@ function resetEntry() {
   drawEntry();
 }
 function setupBuild() {
+
   $("promptText").textContent = chord
     ? "Build " +
       key +
@@ -81,8 +82,16 @@ function setupBuild() {
             " string " +
             (f ? "fret " + f : "open"),
         );
+        if (finding) b.ariaPressed = "false";
         b.onclick = () => {
           if (done) return;
+          if (finding) {
+            const active = b.classList.toggle("pending");
+            b.ariaPressed = String(active);
+            updateSelection();
+            if (auto && active) playAudio(range(4).map(j => j === i ? f : null));
+            return;
+          }
           if (!chord) entry.fill(null);
           entry[i] = chord && entry[i] === f ? 0 : f;
           drawEntry();
@@ -92,5 +101,40 @@ function setupBuild() {
         $("neck").append(b);
       }
     });
-  resetEntry();
+  if (finding) {
+    $("promptText").textContent = "Find every " + key;
+    updateSelection();
+  } else resetEntry();
+}
+
+function updateSelection() {
+  const count = $("neck").querySelectorAll(".pending").length;
+  $("guide").textContent = count + " selected · Tap a fret or string letter to select or undo.";
+  $("clear").disabled = $("check").disabled = !count;
+}
+
+function gradePositions(skip) {
+  let hits = 0, missing = 0, extra = 0;
+  for (const cell of $("neck").querySelectorAll(".cell")) {
+    const { string, fret } = cell.dataset;
+    const target = (tuning[string] + Number(fret)) % 12 === root;
+    const chosen = !skip && cell.ariaPressed === "true";
+    cell.disabled = true;
+    cell.classList.remove("pending");
+    if (skip) cell.ariaPressed = "false";
+    if (chosen && target) {
+      cell.classList.add("found");
+      hits++;
+    } else if (chosen) {
+      cell.classList.add("missed");
+      extra++;
+    } else if (target) {
+      cell.classList.add("revealed");
+      missing++;
+    }
+  }
+  $("clear").disabled = $("check").disabled = true;
+  $("guide").textContent = skip ? "Orange circles show all matching positions."
+    : hits + " correct · " + missing + " missing · " + extra + " extra";
+  return !missing && !extra;
 }

@@ -15,11 +15,13 @@ $("filters").innerHTML =
   icon(
     "M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
   ) + "Filters";
-for (const id of ["identify", "build"])
+for (const id of ["identify", "build", "findAll"])
   $(id).onclick = () => {
-    if (building === (id === "build")) return;
-    building = !building;
-    $("build").ariaPressed = String(building);
+    if ($(id).ariaPressed === "true") return;
+    finding = id === "findAll";
+    building = id !== "identify";
+    $("findAll").ariaPressed = String(finding);
+    $("build").ariaPressed = String(id === "build");
     $("identify").ariaPressed = String(!building);
     quiz();
   };
@@ -45,7 +47,9 @@ $("skip").onclick = () => (done ? quiz() : answer(null));
           chord && limited
             ? " " + enabled.map((j) => families[j]).join("")
             : "Filters";
-        quiz();
+        $("findAll").hidden = chord;
+        if (chord && finding) $("build").click();
+        else quiz();
       }
     }),
 );
@@ -143,8 +147,15 @@ function show(settings) {
 }
 $("settings").onclick = () => show(true);
 $("filters").onclick = () => show(false);
-$("clear").onclick = resetEntry;
+$("clear").onclick = () => {
+  if (!finding) return resetEntry();
+  for (const cell of $("neck").querySelectorAll(".pending")) {
+    cell.classList.remove("pending");
+    cell.ariaPressed = "false";
+  }
+  updateSelection();
+};
 $("listen").onclick = () => playAudio(entry);
-$("check").onclick = () => answer(accepts(entry) ? key : "miss");
+$("check").onclick = () => answer(finding || accepts(entry) ? key : "miss");
 soundIcon();
 quiz(true);

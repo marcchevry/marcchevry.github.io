@@ -29,6 +29,9 @@ function quiz(first = false) {
     }
   const previousKey = key;
   $("controls").hidden = !building;
+  $("build").textContent = chord ? "Build" : "Find one";
+  $("listen").hidden = finding;
+  $("check").textContent = finding ? "Submit answer" : "Check answer";
   $("answers").hidden = building;
   done = false;
   $("status").textContent = "";
@@ -100,7 +103,7 @@ function quiz(first = false) {
         "</b></div>"),
   );
   shape.forEach((f, i) => {
-    if (f !== null)
+    if (!building && f !== null)
       board +=
         '<div class="dot ' +
         (f ? "" : "open") +
@@ -128,7 +131,7 @@ function answer(n) {
   if (done) return;
   done = true;
   total++;
-  let ok = n === key;
+  let ok = finding ? gradePositions(n === null) : n === key;
   if (chord && limited && !building) {
     const valid = chosenShape && matchesFamily(shape, chosenShape);
     ok = ok && valid;
@@ -155,7 +158,9 @@ function answer(n) {
   $("status").textContent = ok
     ? "Correct!"
     : (n ? "Answer is " : "Skipped · ") + key;
-  if (building) {
+  if (finding) {
+    if (n && !ok) $("status").textContent = "Incorrect";
+  } else if (building) {
     if (!ok) {
       entry = shape.slice();
       $("status").textContent =

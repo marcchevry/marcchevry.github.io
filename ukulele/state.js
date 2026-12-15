@@ -20,7 +20,8 @@ let selected = [
 let limited = true,
   enabled = range(5),
   family = "";
-let building = false,
+let finding = false,
+  building = false,
   entry = [],
   quality,
   root;
