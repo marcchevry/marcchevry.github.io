@@ -1,0 +1,30 @@
+header a:last-child { color:#286646; font-weight:bold; text-decoration:none }
+main { width:min(1060px,94%); margin:36px auto }
+h1 { justify-content:start; margin-bottom:24px }
+h2,h3 { margin:0; font-size:23px; letter-spacing:-.6px }
+.system { margin-top:42px; font-size:28px }
+article { padding:clamp(16px,3vw,32px); margin:18px 0 }
+p { line-height:1.55; color:#565553; margin:9px 0 18px }
+.options { display:flex; flex-wrap:wrap; gap:6px }
+.options button { padding:10px 16px; border-radius:24px }
+.options [aria-pressed=true] { color:white; background:#37774e }
+.summary { font-size:16px; padding:14px 0; color:#28593e; font-weight:bold }
+.shapes { display:grid; grid-template-columns:repeat(5,1fr); gap:8px }
+figure { margin:0; background:#fffbee; border:1px solid #eeece5; border-radius:14px; padding:13px 3px 6px; text-align:center }
+figcaption { font-size:16px; font-weight:bold }
+main svg { display:block; width:100%; height:auto; stroke:none; fill:#404244; text-anchor:middle; font:14px Arial,sans-serif }
+#notesMap { background:#fffbee; border-radius:12px; padding:6px }
+@media(max-width:800px){.shapes{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){
+  .shapes{grid-template-columns:repeat(2,1fr)}
+  .options button{padding:10px 12px}
+  header a:last-child{font-size:14px}
+}
+
+.levels { margin-top:10px }
+#scales .passing circle { fill:#eeede7; stroke:#babcb4; stroke-width:1.2 }
+#scales .passing text { fill:#696d67; font-weight:normal }
+#variants { border-top:1px solid #eeece5; margin-top:26px; padding-top:24px }
+#variants .shapes { grid-template-columns:1fr; max-width:220px }
+#variants figure { width:100%; max-width:220px; justify-self:center }
+#variants figcaption span { display:block; margin-top:6px; color:#404244; font-weight:normal }

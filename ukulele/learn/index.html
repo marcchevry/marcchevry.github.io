@@ -1,9 +1,51 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>UkeLab · Learning materials</title>
-  </head>
-  <body></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UkeLab · Learning materials</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="learn.css">
+  <script defer src="learn.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="../index.html"><strong>UkeLab</strong></a>
+    <a href="../game/index.html">Play the game →</a></header>
+  <main>
+    <h1>Learning materials</h1>
+    <article>
+      <h2>Natural notes</h2>
+      <p>Start with the open strings at 0. At fret 12 the pattern repeats one octave higher. Orange marks C.</p>
+      <div id="notesMap"></div>
+    </article>
+    <h2 class="system">The CAGFD system</h2>
+    <p>Play the same chord in five positions. Each letter names the shape you move along the neck. These examples are in C. The C shape starts an octave higher so open notes can move down a fret.</p>
+    <article>
+      <h3>Triad shapes</h3>
+      <p>Lower the third (3) by one fret to get the minor third (♭3). In the F shape, the A string also moves to the fifth (5).</p>
+      <div id="triads"></div>
+      <section id="variants">
+        <h3>Augmented and diminished movable shapes</h3>
+        <p>Both shapes double the third. Move the entire shape up one fret to raise the chord by a semitone.</p>
+        <div class="options" role="group" aria-label="Root note">
+          <button aria-pressed="true">C</button>
+          <button aria-pressed="false">G</button>
+        </div>
+        <div class="options levels" role="group" aria-label="Movable chord quality"></div>
+        <div class="summary" aria-live="polite"></div>
+        <div class="shapes"></div>
+      </section>
+    </article>
+    <article>
+      <h3>Scales around each shape</h3>
+      <p>Start with the outlined shape. Each pitch appears once in low-G tuning, including notes in different octaves. Orange marks chord tones, green adds the other pentatonic notes, and pale grey completes the scale.</p>
+      <div id="scales"></div>
+    </article>
+    <article>
+      <h3>Seventh and sixth shapes</h3>
+      <p>Start with C7. Switch chords to see which degrees move on each string.</p>
+      <div id="four"></div>
+    </article>
+  </main>
+</body>
 </html>
