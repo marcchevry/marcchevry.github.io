@@ -174,7 +174,9 @@ function setup(id,group) {
       for(const b of controls.children) b.setAttribute("aria-pressed",String(b===button));
       const steps=option[3] ? scaleLayers(option[2],option[3])[stage] : positions(shapes[0],group,option[2]).map(p=>p.degree);
       summary.textContent=option[1]+"   ·   "+[...new Set(steps)].sort((a,b)=>a-b).map(n=>degreeLabel(n,option[2])).join("   –   ");
-      charts.innerHTML=shapes.map(shape=>diagram(shape,group===scales ? triads : group,option[2],option[3],stage)).join("");
+      // Seventh and sixth D grips duplicate the C grips in the same position.
+      const visibleShapes=group===four ? shapes.filter(shape=>shape[0]!=="D") : shapes;
+      charts.innerHTML=visibleShapes.map(shape=>diagram(shape,group===scales ? triads : group,option[2],option[3],stage)).join("");
     };
     controls.append(button);
   });

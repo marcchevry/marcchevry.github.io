@@ -28,3 +28,7 @@ main svg { display:block; width:100%; height:auto; stroke:none; fill:#404244; te
 #variants .shapes { grid-template-columns:1fr; max-width:220px }
 #variants figure { width:100%; max-width:220px; justify-self:center }
 #variants figcaption span { display:block; margin-top:6px; color:#404244; font-weight:normal }
+
+@media (min-width: 801px) {
+  #four .shapes { grid-template-columns: repeat(4, 1fr); }
+}
