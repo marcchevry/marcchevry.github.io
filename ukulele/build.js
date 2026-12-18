@@ -17,6 +17,7 @@ function accepts(fingering) {
 }
 function matchesFamily(fingering, name) {
   const index = families.indexOf(name);
+  if (!ukeChordShapes.familyIndices(quality).includes(index)) return false;
   const base = movable(quality, index, 0),
     shift = fingering[0] - base[0];
   return (

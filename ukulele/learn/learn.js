@@ -71,10 +71,7 @@ function positions(shape,group,changes) {
 // A duplicate can be at the same frets or shifted by complete octaves.
 function duplicateVoicing(index, group, changes) {
   const grip = positions(shapes[index], group, changes);
-  // For m7 and m7-flat5, keep A as the primary shape and grey C.
-  const preferA=group===four && changes[4]===3 && changes[10]!==9;
-  const candidates=preferA && index===0 ? [1]
-    : preferA && index===1 ? [] : range(index);
+  const candidates=range(index).filter(i=>group!==four || shapes[i][0]!=="C");
   for (const previous of candidates) {
     const other = positions(shapes[previous], group, changes);
     const shift = grip[0].fret - other[0].fret;
@@ -210,7 +207,8 @@ function setup(id,group) {
       for(const b of controls.children) b.setAttribute("aria-pressed",String(b===button));
       const steps=option[3] ? scaleLayers(option[2],option[3])[stage] : positions(shapes[0],group,option[2]).map(p=>p.degree);
       summary.textContent=option[1]+"   ·   "+[...new Set(steps)].sort((a,b)=>a-b).map(n=>degreeLabel(n,option[2])).join("   –   ");
-      charts.innerHTML=shapes.map((shape,index)=>{
+      charts.innerHTML=shapes.filter(shape=>group!==four || shape[0]!=="C").map(shape=>{
+        const index=shapes.indexOf(shape);
         const duplicate=group===four ? duplicateVoicing(index,group,option[2]) : null;
         const chart=diagram(shape,group===scales ? triads : group,option[2],option[3],stage);
         return duplicate ? chart.replace("<figure>",'<figure class="duplicate">')

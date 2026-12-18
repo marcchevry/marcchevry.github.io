@@ -89,7 +89,7 @@ function show(settings) {
       "beforeend",
       "<hr>" +
         box("Limit to CAGFD shapes", limited) +
-        '<div id="families"></div><small>Practice the lesson CAGFD-derived voicings in any key. Equivalent family labels are accepted.</small>',
+        '<div id="families"></div><small>Practice the lesson CAGFD-derived voicings in any key. Seventh and sixth voicings use A, G, F and D; C remains available for triads.</small>',
     );
     const toggle = $("options").querySelector("label:last-of-type input");
     toggle.onchange = () => ($("families").hidden = !toggle.checked);
@@ -127,6 +127,13 @@ function show(settings) {
       if (!ids.length) {
         $("options").firstChild.style.color = "red";
         return;
+      }
+      if (chord && a[types.length]) {
+        const chosenFamilies=range(5).filter(i=>$("families").children[i].ariaPressed==="true");
+        if (ids.some(t=>!chosenFamilies.some(i=>ukeChordShapes.familyIndices(t).includes(i)))) {
+          $("options").firstChild.textContent="Select A, G, F or D for seventh and sixth chords.";
+          return;
+        }
       }
       selected[k] = ids;
       if (!chord) natural = a[4];

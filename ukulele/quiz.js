@@ -19,14 +19,6 @@ function quiz(first = false) {
   const askShape = chord && limited && !building;
   $("shapeQuiz").hidden = !askShape;
   $("shapeChoices").replaceChildren();
-  if (askShape)
-    for (const name of families) {
-      const b = document.createElement("button");
-      b.textContent = name;
-      b.ariaPressed = "false";
-      b.onclick = () => choosePart(b, true);
-      $("shapeChoices").append(b);
-    }
   const previousKey = key;
   $("controls").hidden = !building;
   $("build").textContent = chord ? "Build" : "Find one";
@@ -49,7 +41,7 @@ function quiz(first = false) {
       let t = pick(selected[1]),
         r = pick(range(12));
       if (limited) {
-        const index = pick(enabled),
+        const index = pick(enabled.filter(i=>ukeChordShapes.familyIndices(t).includes(i))),
           base = movable(t, index, 0),
           low = Math.min(...base);
         const offset = pick(range(frets + 1 - Math.max(...base) + low)) - low;
@@ -81,6 +73,15 @@ function quiz(first = false) {
     String(shape) === prev ||
     !choices.includes(key)
   );
+  if (askShape)
+    for (const index of ukeChordShapes.familyIndices(quality)) {
+      const b = document.createElement("button");
+      const name=families[index];
+      b.textContent = name;
+      b.ariaPressed = "false";
+      b.onclick = () => choosePart(b, true);
+      $("shapeChoices").append(b);
+    }
   let board = "",
     x = (f) => (100 * f) / frets,
     mid = (f) => (x(f) + x(f - 1)) / 2;

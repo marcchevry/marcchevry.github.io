@@ -42,3 +42,7 @@ main svg { display:block; width:100%; height:auto; stroke:none; fill:#404244; te
   font-weight: normal;
   color: #62676b;
 }
+
+@media (min-width: 801px) {
+  #four .shapes { grid-template-columns: repeat(4, 1fr); }
+}

@@ -31,3 +31,8 @@ for (const {base,changes} of derivedVoicingChanges) {
     })
   ));
 }
+
+// Extended lesson voicings use four distinct families; C duplicates A or D.
+ukeChordShapes.isExtended = type => [2,3,4,7,8,9].includes(type);
+ukeChordShapes.familyIndices = type =>
+  [...ukeChordShapes.families].map((_,i)=>i).filter(i=>i!==0 || !ukeChordShapes.isExtended(type));
