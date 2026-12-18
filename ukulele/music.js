@@ -23,18 +23,10 @@ const tuning = [69, 64, 60, 67],
 const pick = (a) => a[Math.floor(Math.random() * a.length)],
   range = (n) => Array.from({ length: n }, (_, i) => i);
 const frets = 15,
-  families = "CAGFD",
-  roots = [0, 9, 7, 5, 2];
+  families = ukeChordShapes.families,
+  roots = ukeChordShapes.roots;
 // GCEA fingerings, one row per chord quality and one column per family.
-const templates = [
-  ["0003", "2100", "0232", "2010", "2220"],
-  ["0333", "2000", "0231", "1013", "2210"],
-  ["0001", "0100", "0212", "2313", "2223"],
-  ["0002", "1100", "0222", "2413", "2224"],
-  ["3333", "0000", "0211", "1313", "2213"],
-  ["5323", "2353", "0131", "4542", "1215"],
-  ["0013", "2200", "0233", "3011", "0230"],
-];
+const templates = ukeChordShapes.templates;
 function movable(type, index, offset) {
   return templates[type][index]
     .split("")

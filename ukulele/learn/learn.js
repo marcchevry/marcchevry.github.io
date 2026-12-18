@@ -35,15 +35,12 @@ function drawMap() {
   document.getElementById("notesMap").innerHTML=html;
 }
 
-// Movable major and dominant seventh fingerings in GCEA order.
-// Offsets put each family in C, keeping the fret window fixed across changes.
-const shapes = [
-  ["C",12,"0003","0001","#226ba0"],
-  ["A",3,"2100","0100","#ae3c38"],
-  ["G",5,"0232","0212","#21805d"],
-  ["F",7,"2010","2313","#8b50a0"],
-  ["D",10,"2220","2223","#ab6b12"]
-];
+// Each family is transposed to C. C is shown one octave higher.
+const shapeColors = ["#226ba0", "#ae3c38", "#21805d", "#8b50a0", "#ab6b12"];
+const shapes = [...ukeChordShapes.families].map((name, i) => [
+  name, i === 0 ? 12 : (12 - ukeChordShapes.roots[i]) % 12,
+  ukeChordShapes.templates[0][i], ukeChordShapes.templates[2][i], shapeColors[i]
+]);
 const degrees = ["1","","2","♭3","3","4","♭5","5","♭6","6","♭7","7"];
 const variantQualities = [
   ["Major","C",{}],
@@ -60,15 +57,27 @@ const four = [
   ["m7","Cm7",{4:3}],["m7♭5","Cm7♭5",{4:3,7:6}]
 ];
 function positions(shape,group,changes) {
-  const base=shape[group===triads?2:3];
-  return [...base].map((digit,i)=>{
-    const f=Number(digit)+shape[1], degree=(tuning[i]+f+12)%12;
-    // The trainer's F minor grip (1013) doubles the fifth on A.
-    const useFifth = group===triads && shape[0]==="F" && i===3 && changes[4]===3;
-    const next=useFifth ? (changes[7] ?? 7) : (changes[degree]??degree);
-    return {fret:f+next-degree,degree:next};
+  const index = ukeChordShapes.families.indexOf(shape[0]);
+  let type, remaining = {};
+  if (group === triads) {
+    type = changes[4] === 3 ? 1 : 0;
+  } else if (changes[10] === 11) {
+    type = 3;
+  } else if (changes[4] === 3 && changes[10] !== 9) {
+    type = 4;
+    if (changes[7] === 6) remaining[7] = 6;
+  } else {
+    type = 2;
+    remaining = changes;
+  }
+  return [...ukeChordShapes.templates[type][index]].map((digit,i)=>{
+    const fret = Number(digit) + shape[1];
+    const degree = (tuning[i] + fret) % 12;
+    const next = remaining[degree] ?? degree;
+    return {fret: fret + next - degree, degree: next};
   });
 }
+
 const scales = [
   ["Major","C major",{},[0,2,4,5,7,9,11]],
   ["Natural minor","C natural minor",{4:3},[0,2,3,5,7,8,10]]
@@ -174,7 +183,7 @@ function setup(id,group) {
       for(const b of controls.children) b.setAttribute("aria-pressed",String(b===button));
       const steps=option[3] ? scaleLayers(option[2],option[3])[stage] : positions(shapes[0],group,option[2]).map(p=>p.degree);
       summary.textContent=option[1]+"   ·   "+[...new Set(steps)].sort((a,b)=>a-b).map(n=>degreeLabel(n,option[2])).join("   –   ");
-      // Seventh and sixth D grips duplicate the C grips in the same position.
+      // Keep D omitted from this section as requested.
       const visibleShapes=group===four ? shapes.filter(shape=>shape[0]!=="D") : shapes;
       charts.innerHTML=visibleShapes.map(shape=>diagram(shape,group===scales ? triads : group,option[2],option[3],stage)).join("");
     };
