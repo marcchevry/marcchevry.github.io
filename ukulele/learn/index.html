@@ -20,19 +20,24 @@
       <div id="notesMap"></div>
     </article>
     <h2 class="system">The CAGFD system</h2>
-    <p>Play the same chord in five positions. Each letter names the shape you move along the neck. These examples are in C. The C shape starts an octave higher so open notes can move down a fret.</p>
+    <p>Play the same chord in five positions. Each letter names the shape you move along the neck. These examples are in C. The C shape is generally shown an octave higher; its m7 and m7&#9837;5 voicings are shown near fret 3.</p>
     <article>
       <h3>Triad shapes</h3>
       <p>Minor chords lower the third (3) to the minor third (&#9837;3). These diagrams use the same fingerings as the game; some shapes also move other fingers.</p>
       <div id="triads"></div>
       <section id="variants">
         <h3>Augmented and diminished movable shapes</h3>
-        <p>Both shapes double the third. Move the entire shape up one fret to raise the chord by a semitone.</p>
+        <p>Choose which chord tone appears twice: the root, third, or altered fifth. Frets are listed in G C E A order. Move the entire shape up one fret to raise the chord by a semitone.</p>
         <div class="options" role="group" aria-label="Root note">
           <button aria-pressed="true">C</button>
           <button aria-pressed="false">G</button>
         </div>
         <div class="options levels" role="group" aria-label="Movable chord quality"></div>
+        <div class="options levels" role="group" aria-label="Doubled chord tone">
+          <button aria-pressed="false">Root doubled</button>
+          <button aria-pressed="true">Third doubled</button>
+          <button aria-pressed="false">Fifth doubled</button>
+        </div>
         <div class="summary" aria-live="polite"></div>
         <div class="shapes"></div>
       </section>
@@ -43,8 +48,8 @@
       <div id="scales"></div>
     </article>
     <article>
-      <h3>Seventh and sixth shapes</h3>
-      <p>Start with C7. Switch chords to compare fingerings and degrees. The seventh shapes match the game; sixth and half-diminished chords extend these shapes. D is omitted here.</p>
+      <h3>CAGFD-derived voicings</h3>
+      <p>Seventh and sixth chords derived from the CAGFD families. Start with C7 and switch chords to compare fingerings and degrees. These seventh, sixth and half-diminished voicings use the same definitions as the game. Repeated fingerings are greyed out and labelled with the matching family, including any octave difference.</p>
       <div id="four"></div>
     </article>
   </main>

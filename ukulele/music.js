@@ -9,8 +9,11 @@ const tuning = [69, 64, 60, 67],
     "Minor 7th",
     "Diminished",
     "Sus4",
+    "6th",
+    "Minor 6th",
+    "Minor 7th flat 5",
   ],
-  suffix = ["", "m", "7", "maj7", "m7", "dim", "sus4"],
+  suffix = ["", "m", "7", "maj7", "m7", "dim", "sus4", "6", "m6", "m7\u266d5"],
   intervals = [
     [0, 4, 7],
     [0, 3, 7],
@@ -19,6 +22,9 @@ const tuning = [69, 64, 60, 67],
     [0, 3, 7, 10],
     [0, 3, 6],
     [0, 5, 7],
+    [0, 4, 7, 9],
+    [0, 3, 7, 9],
+    [0, 3, 6, 10],
   ];
 const pick = (a) => a[Math.floor(Math.random() * a.length)],
   range = (n) => Array.from({ length: n }, (_, i) => i);
@@ -28,8 +34,7 @@ const frets = 15,
 // GCEA fingerings, one row per chord quality and one column per family.
 const templates = ukeChordShapes.templates;
 function movable(type, index, offset) {
-  return templates[type][index]
-    .split("")
+  return [...templates[type][index]]
     .reverse()
     .map((n) => Number(n) + offset);
 }

@@ -29,6 +29,16 @@ main svg { display:block; width:100%; height:auto; stroke:none; fill:#404244; te
 #variants figure { width:100%; max-width:220px; justify-self:center }
 #variants figcaption span { display:block; margin-top:6px; color:#404244; font-weight:normal }
 
-@media (min-width: 801px) {
-  #four .shapes { grid-template-columns: repeat(4, 1fr); }
+#four .duplicate {
+  background: #f0efeb;
+  border-color: #d7d6d1;
+}
+#four .duplicate svg { filter: grayscale(1); opacity: 0.6; }
+#four .duplicate figcaption { color: #62676b !important; }
+.duplicate-note {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: normal;
+  color: #62676b;
 }

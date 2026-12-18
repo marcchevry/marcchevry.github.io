@@ -89,7 +89,7 @@ function show(settings) {
       "beforeend",
       "<hr>" +
         box("Limit to CAGFD shapes", limited) +
-        '<div id="families"></div><small>Practice movable C, A, G, F and D shapes in different keys, adapted to each selected chord type.</small>',
+        '<div id="families"></div><small>Practice the lesson CAGFD-derived voicings in any key. Equivalent family labels are accepted.</small>',
     );
     const toggle = $("options").querySelector("label:last-of-type input");
     toggle.onchange = () => ($("families").hidden = !toggle.checked);
@@ -123,7 +123,7 @@ function show(settings) {
       tuning[3] = lowG ? 55 : 67;
       soundIcon();
     } else {
-      let ids = range(chord ? 7 : 4).filter((i) => a[i]);
+      let ids = range(chord ? types.length : 4).filter((i) => a[i]);
       if (!ids.length) {
         $("options").firstChild.style.color = "red";
         return;
@@ -131,7 +131,7 @@ function show(settings) {
       selected[k] = ids;
       if (!chord) natural = a[4];
       else {
-        limited = a[7];
+        limited = a[types.length];
         enabled = range(5).filter(
           (i) => $("families").children[i].ariaPressed === "true",
         );

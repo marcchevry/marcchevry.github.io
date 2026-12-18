@@ -58,24 +58,38 @@ const four = [
 ];
 function positions(shape,group,changes) {
   const index = ukeChordShapes.families.indexOf(shape[0]);
-  let type, remaining = {};
-  if (group === triads) {
-    type = changes[4] === 3 ? 1 : 0;
-  } else if (changes[10] === 11) {
-    type = 3;
-  } else if (changes[4] === 3 && changes[10] !== 9) {
-    type = 4;
-    if (changes[7] === 6) remaining[7] = 6;
-  } else {
-    type = 2;
-    remaining = changes;
-  }
+  const type=group===triads ? (changes[4]===3 ? 1 : 0)
+    : changes[10]===11 ? 3 : changes[10]===9 ? (changes[4]===3 ? 8 : 7)
+    : changes[7]===6 ? 9 : changes[4]===3 ? 4 : 2;
+  const offset=shape[0]==="C" && group===four && (type===4 || type===9) ? 0 : shape[1];
   return [...ukeChordShapes.templates[type][index]].map((digit,i)=>{
-    const fret = Number(digit) + shape[1];
-    const degree = (tuning[i] + fret) % 12;
-    const next = remaining[degree] ?? degree;
-    return {fret: fret + next - degree, degree: next};
+    const fret=Number(digit)+offset;
+    return {fret,degree:(tuning[i]+fret+12)%12};
   });
+}
+
+// A duplicate can be at the same frets or shifted by complete octaves.
+function duplicateVoicing(index, group, changes) {
+  const grip = positions(shapes[index], group, changes);
+  // For m7 and m7-flat5, keep A as the primary shape and grey C.
+  const preferA=group===four && changes[4]===3 && changes[10]!==9;
+  const candidates=preferA && index===0 ? [1]
+    : preferA && index===1 ? [] : range(index);
+  for (const previous of candidates) {
+    const other = positions(shapes[previous], group, changes);
+    const shift = grip[0].fret - other[0].fret;
+    if (shift % 12 === 0 && grip.every((p, i) => p.fret - other[i].fret === shift)) {
+      return {family: shapes[previous][0], octaves: shift / 12};
+    }
+  }
+  return null;
+}
+function duplicateLabel(duplicate) {
+  if (!duplicate.octaves) return "Same fingering as " + duplicate.family;
+  const count = Math.abs(duplicate.octaves);
+  return "Same pattern as " + duplicate.family + " (" + count +
+    " octave" + (count === 1 ? "" : "s") +
+    (duplicate.octaves < 0 ? " lower)" : " higher)");
 }
 
 const scales = [
@@ -92,8 +106,11 @@ function diagram(shape,group,changes,scale,stage=2) {
   const layers=scale && scaleLayers(changes,scale);
   const [name,,,,color]=shape;
   const all=(scale ? scales : group).flatMap(option=>positions(shape,group,option[2]).map(p=>p.fret));
-  const top=Math.max(1,Math.floor((Math.min(...all)+Math.max(...all)-4)/2));
-  return drawGrip(name+" shape",color,positions(shape,group,changes),top,changes,layers,stage);
+  const grip=positions(shape,group,changes);
+  // When qualities use different octaves, frame the selected grip.
+  const windowFrets=Math.max(...all)-Math.min(...all)>4 ? grip.map(p=>p.fret) : all;
+  const top=Math.max(1,Math.floor((Math.min(...windowFrets)+Math.max(...windowFrets)-4)/2));
+  return drawGrip(name+" shape",color,grip,top,changes,layers,stage);
 }
 function drawGrip(title,color,grip,top,changes,layers,stage) {
   let grid="",notes="",points=[],description=[];
@@ -122,27 +139,37 @@ function drawGrip(title,color,grip,top,changes,layers,stage) {
   const outline=path+` stroke="${color}" stroke-width="37"/>`+path+` stroke="#fffbee" stroke-width="33"/>`;
   return `<figure><figcaption style="color:${color}">${title}</figcaption>${svg(200,254,description.join(", "),grid+outline+notes)}</figure>`;
 }
-function movableGrip(root,changes) {
-  const third=changes[4]??4, fifth=changes[7]??7;
-  const offset=root==="G"?0:5;
-  return [third,fifth,0,third].map((degree,i)=>({
-    degree, fret:(7+degree-tuning[i]+12)%12+offset
-  }));
+// Closed C voicings in GCEA order, organized by the doubled chord tone.
+const variantGrips = {
+  augmented: [[5,4,4,3], [9,8,8,7], [13,12,12,11]],
+  diminished: [[5,3,2,3], [8,6,8,6], [11,12,11,9]]
+};
+function movableGrip(root,changes,doubled=1) {
+  const base=variantGrips[changes[7]===8 ? "augmented" : "diminished"][doubled];
+  const pitch=root==="G" ? 7 : 0;
+  let frets=base.map(f=>f+pitch);
+  if (Math.min(...frets)>=12) frets=frets.map(f=>f-12);
+  return frets.map((fret,i)=>({fret,degree:(tuning[i]+fret-pitch+12)%12}));
 }
+
 function setupVariants() {
-  const [roots,qualities]=document.querySelectorAll("#variants .options");
-  let root="C", quality=variantQualities.find(t=>t[1]==="Cdim");
+  const [roots,qualities,doublings]=document.querySelectorAll("#variants .options");
+  let root="C", quality=variantQualities.find(t=>t[1]==="Cdim"), doubled=1;
   function render() {
     const [,name,changes]=quality;
     for(const b of roots.children) b.ariaPressed=String(b.textContent===root);
     for(const b of qualities.children) b.ariaPressed=String(b.textContent===quality[0]);
     document.querySelector("#variants .summary").textContent=root+name.slice(1)+" · G C E A";
-    const grip=movableGrip(root,changes);
+    for(const [i,b] of [...doublings.children].entries()) b.ariaPressed=String(i===doubled);
+    const grip=movableGrip(root,changes,doubled);
     const frets=grip.map(p=>p.fret);
-    const title=degreeLabel(grip[0].degree,changes)+" doubled<span>"+frets.join(" – ")+"</span>";
+    const tone=[0,changes[4]??4,changes[7]??7][doubled];
+    const title=["Root","Third","Fifth"][doubled]+" doubled ("+degreeLabel(tone,changes)+")<span>"+frets.join(" – ")+"</span>";
     document.querySelector("#variants .shapes").innerHTML=drawGrip(title,"#28593e",grip,Math.max(1,Math.min(...frets)-1),changes);
   }
   for(const b of roots.children) b.onclick=()=>{root=b.textContent;render();};
+  for(const [i,b] of [...doublings.children].entries())
+    b.onclick=()=>{doubled=i;render();};
   for(const option of variantQualities) {
     if (triads.includes(option)) continue;
     const b=document.createElement("button");
@@ -183,9 +210,12 @@ function setup(id,group) {
       for(const b of controls.children) b.setAttribute("aria-pressed",String(b===button));
       const steps=option[3] ? scaleLayers(option[2],option[3])[stage] : positions(shapes[0],group,option[2]).map(p=>p.degree);
       summary.textContent=option[1]+"   ·   "+[...new Set(steps)].sort((a,b)=>a-b).map(n=>degreeLabel(n,option[2])).join("   –   ");
-      // Keep D omitted from this section as requested.
-      const visibleShapes=group===four ? shapes.filter(shape=>shape[0]!=="D") : shapes;
-      charts.innerHTML=visibleShapes.map(shape=>diagram(shape,group===scales ? triads : group,option[2],option[3],stage)).join("");
+      charts.innerHTML=shapes.map((shape,index)=>{
+        const duplicate=group===four ? duplicateVoicing(index,group,option[2]) : null;
+        const chart=diagram(shape,group===scales ? triads : group,option[2],option[3],stage);
+        return duplicate ? chart.replace("<figure>",'<figure class="duplicate">')
+          .replace("</figcaption>",'<span class="duplicate-note">'+duplicateLabel(duplicate)+'</span></figcaption>') : chart;
+      }).join("");
     };
     controls.append(button);
   });

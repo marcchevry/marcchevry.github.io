@@ -14,3 +14,20 @@ const ukeChordShapes = {
   ["0013", "2200", "0233", "3011", "0230"],
 ]
 };
+
+// Add the lesson's sixth and half-diminished voicings without changing
+// existing quality indices (including diminished and sus4).
+const derivedVoicingChanges = [
+  {base:2, changes:{10:9}},
+  {base:2, changes:{4:3,10:9}},
+  {base:4, changes:{7:6}}
+];
+for (const {base,changes} of derivedVoicingChanges) {
+  ukeChordShapes.templates.push(ukeChordShapes.templates[base].map((grip,family)=>
+    [...grip].map((f,i)=>{
+      const fret=Number(f);
+      const degree=([7,0,4,9][i]+fret-ukeChordShapes.roots[family]+12)%12;
+      return fret+(changes[degree]??degree)-degree;
+    })
+  ));
+}
